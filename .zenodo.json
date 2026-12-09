@@ -1,0 +1,52 @@
+{
+  "title": "Exact linear arboricity above half the order with arbitrary minimum degree",
+  "resource_type": {"id": "publication-preprint"},
+  "publication_date": "2026-12-09",
+  "version": "1.0.0",
+  "publisher": "Zenodo",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "name": "Wu, Peiwei",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "identifiers": [{"scheme": "orcid", "identifier": "0009-0008-3096-1669"}]
+      },
+      "affiliations": []
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "name": "Peng, Qian",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [{"scheme": "orcid", "identifier": "0009-0009-2486-2485"}]
+      },
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "name": "Peng, Qian",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [{"scheme": "orcid", "identifier": "0009-0009-2486-2485"}]
+      },
+      "role": {"id": "contactperson"},
+      "affiliations": []
+    }
+  ],
+  "description": "<p>For every fixed ξ &gt; 0, a sufficiently large simple graph on n vertices with maximum degree Δ ≥ (1/2 + ξ)n has an edge partition into at most ⌈(Δ + 1)/2⌉ linear forests, with arbitrary minimum degree. More generally, for fixed K and η &gt; 0, the same bound holds for sufficiently large Δ if n ≤ KΔ and every nonempty bipartite subgraph has minimum degree at most (1 − η)Δ.</p><p>A regular completion preserves the bipartite degree gap. For odd-regular hosts of order linear in the degree, endpoint allocation and Hamilton decomposition give the exact bound on bounded mixtures of ordinary and bipartite expanding pieces. Each remaining exception must have a linear supply of original neighbors in its assigned piece, on the opposite shore in a bipartite piece, and the post-assignment shore imbalances must be bounded. A prescribed-path packing realizes any fixed fraction of the labels with their exact supports and endpoints. A path nibble leaves polynomially sublinear maximum degree outside an expanding reserve. In two copies of a complete bipartite graph with shores of sizes d and d − h joined by h disjoint perfect matchings between the larger shores, a decomposition into (d + 1)/2 linear forests has at most d/(2h) cut-free colors when d is odd and 1 ≤ h &lt; d.</p>",
+  "subjects": [
+    {"subject": "Linear arboricity"},
+    {"subject": "Graph decomposition"},
+    {"subject": "Linear forests"},
+    {"subject": "Robust expanders"},
+    {"subject": "Hamilton decompositions"}
+  ],
+  "languages": [{"id": "eng"}],
+  "rights": [{"id": "cc-by-4.0"}, {"id": "mit"}]
+}

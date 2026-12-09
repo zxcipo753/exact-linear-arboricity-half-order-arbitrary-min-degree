@@ -1,0 +1,1420 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[unicode,colorlinks=true,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Exact linear arboricity above half the order with arbitrary minimum degree},
+  pdfauthor={Peiwei Wu and Qian Peng},pdfsubject={Graph decompositions}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\la}{la}
+\DeclareMathOperator{\RN}{RN}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sgnsh}{\epsilon}
+\newcommand{\titletext}{Exact linear arboricity above half the order with arbitrary minimum degree}
+\title{\titletext}
+\author{Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}
+  \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\nolinkurl{qianpeng@student.unimelb.edu.au}}.
+  ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}}
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed \(\xi>0\), a sufficiently large \(n\)-vertex graph of maximum
+degree \(\Delta\ge(1/2+\xi)n\) has an edge partition into at most
+\(\lceil(\Delta+1)/2\rceil\) linear forests, with arbitrary minimum degree.
+More generally, when \(n=O(\Delta)\), the same bound holds if every bipartite
+subgraph has minimum degree at most \((1-\eta)\Delta\) for some fixed
+\(\eta>0\). We embed the graph in an odd-regular host while preserving this
+gap. Within the host, we arrange the endpoints at sparse cuts so that the
+remaining edges admit Hamilton decompositions in separate pieces. For hosts
+with bipartite pieces, the method extends to bounded shore imbalance after
+assigning exceptional vertices, using two results of Granet. We also pack
+any fixed fraction of prescribed paths on dense expanding pieces and
+identify a cut obstruction to reserving a positive fraction of the colors
+when the shore imbalance grows.
+\end{abstract}
+
+\section{Introduction}
+
+A \emph{linear forest} is a disjoint union of paths, with isolated vertices
+allowed. The linear arboricity \(\la(G)\) is the minimum number of linear
+forests in an edge partition of \(G\). Throughout, graphs are finite and
+simple unless a multigraph is specified. Write \(n=|V(G)|\) and
+\(\Delta=\Delta(G)\). A vertex of degree \(\Delta\) requires at least
+\(\lceil\Delta/2\rceil\) forests. The linear arboricity conjecture of
+Akiyama, Exoo and Harary \cite{aeh1,aeh2} asserts that
+\begin{equation}
+             \la(G)\le \ceil{\frac{\Delta+1}{2}}.              \label{eq:lac}
+\end{equation}
+For odd \(\Delta\) this determines \(\la(G)\). For positive even \(\Delta\)
+both values allowed by the two bounds are possible. In particular a
+\(\Delta\)-regular graph has too many edges for \(\Delta/2\) forests, each
+of which has at most \(n-1\) edges.
+
+Alon proved \(\la(G)\le \Delta/2+o(\Delta)\) as \(\Delta\to\infty\)
+\cite{alon}. The error was reduced to \(O(\Delta^{0.661})\) by Ferber,
+Fox and Jain \cite{ffj}, and to \(O(\sqrt{\Delta}\log^4\Delta)\) by Lang
+and Postle \cite{lp}. Christoph, Dragani\'c, Gir\~ao, Hurley, Michel and
+M\"uyesser obtained an additive \(O(\log n)\) bound by simultaneous
+rotations of paths \cite[Theorem~1.2]{cdghmm}. At linear maximum degree
+this still allows a growing number of extra forests.
+
+For large \(m\), Glock, K\"uhn and Osthus proved \eqref{eq:lac} for
+\emph{regular} graphs of degree \(d\ge\lfloor(m-1)/2\rfloor\) and order
+\(m\) \cite[Corollary~6.4]{gko}. Gao and Shan prove it for robust
+expanders of linear minimum degree and, in particular, for all sufficiently
+large graphs of minimum degree at least \((1+\xi)n/2\) for fixed
+\(\xi>0\) \cite[Theorem~1.5 and Corollary~1.9]{gs}. A graph with just one vertex
+of degree close to \(n\) can have many isolated vertices. Regularizing it
+can increase the order enough to lose the half-order hypothesis on the
+regular host. We use a property of the input that can be preserved in a
+larger host.
+
+Define \(b(G)=\max_B\delta(B)\), where \(B\) ranges over nonempty
+bipartite subgraphs of \(G\), and put \(b(G)=0\) on an edgeless graph.
+One may discard edges within either shore. In particular,
+\(b(G)\le\lfloor n/2\rfloor\).
+
+\begin{mainthm}\label{thm:main}
+For every \(\xi>0\) there is an \(n_0(\xi)\) such that every graph \(G\)
+on \(n\ge n_0(\xi)\) vertices with \(\Delta(G)\ge(1/2+\xi)n\) satisfies
+\eqref{eq:lac}. Its minimum degree is arbitrary.
+
+More generally, for every fixed \(0<K<\infty\) and \(\eta>0\) there is
+a \(\Delta_0(K,\eta)\) such that \eqref{eq:lac} holds whenever
+\(\Delta\ge\Delta_0(K,\eta)\), \(n\le K\Delta\), and
+\(b(G)\le(1-\eta)\Delta\).
+\end{mainthm}
+
+Equality in the degree hypothesis is included. Complete graphs of odd
+degree attain the asserted forest count. The proof of
+Theorem~\ref{thm:main} uses only journal-published decomposition and
+coloring results. They are the packing theorem of Gir\~ao, Granet, K\"uhn, Lo and
+Osthus \cite[Theorem~14.2 and Lemma~14.3]{ggklo}, the Hamilton
+decomposition theorem of K\"uhn and Osthus \cite[Theorem~1.2]{ko}, and the
+edge-coloring theorems of Fournier and Vizing \cite{fournier,vizing}.
+
+\subsection{The regular host and the mixed theorem}
+
+Consider a sequence of \(d\)-regular graphs \(H\), where \(d=2k-1\to\infty\)
+and \(|V(H)|\le Kd\). In a partition into \(k\) linear forests, every
+vertex has degree one in exactly one color and degree two in every other
+color. Thus each vertex can serve as an endpoint just once. If a piece
+has few vertices, prescribing the colors of its cut can already use up too
+many endpoints. If a piece is bipartite, the difference of the two
+endpoint counts is also prescribed by the cut. These restrictions account
+for the exceptional vertices and the order of assignment in our second
+theorem.
+
+For a graph \(J\) on \(U\), let \(E_\alpha\) denote the cut inequality
+\begin{equation}
+ e_J(S,U\setminus S)\ge\alpha d\min\{|S|,|U\setminus S|\}
+ \qquad(S\subseteq U).                                         \label{eq:cut}
+\end{equation}
+An \emph{original core} is a vertex set equipped with an interior graph
+of minimum degree \(d-o(d)\) satisfying \(E_\alpha\). An \emph{ordinary
+core} has interior \(H[U]\), and every bipartition of \(U\) leaves at
+least \(\beta d|U|\) edges inside its two parts. A \emph{bipartite core}
+has specified shores \(A,B\) and interior \(H[A,B]\), comprising all
+crossing edges. Edges within a shore are exterior. An ordinary core of
+order \((1+o(1))d\), or a bipartite core with both shores of order
+\((1+o(1))d\), is called \emph{critical}. Its interior is respectively
+a near-clique or a near-complete bipartite graph. The other two types
+have \(|U|/d\to L>1\) in the ordinary case and
+\((|A|+|B|)/d\to L>2\) in the bipartite case. Order ratios
+can be taken along a subsequence in this classification.
+
+The vertices of the original cores are the \emph{original rows}. All
+other vertices form \(X_0\). Choose \(a_0\ge1\), \(a_0=o(d)\), bounding
+\(|X_0|\), every original row's exterior degree, the deviations from \(d\)
+of the critical orders (shore orders in the bipartite case), and every
+bipartite shore difference in absolute value. Choose \(\gamma=\gamma_d\to0\)
+with \(a_0=o(\gamma d)\). In the \emph{critical enlargement}, move every
+vertex of \(X_0\) with more than \((1-\gamma)d\) neighbors in an original
+critical ordinary core into that core. A vertex meeting the same test on
+one original critical bipartite shore moves to the opposite shore.
+All tests use the original partition. Call the moved vertices
+\emph{absorbed rows}. A \emph{core row}, sometimes called an ordinary row
+in the coloring argument, means any original or absorbed vertex, including
+a vertex on a bipartite shore. The \emph{remaining exceptions} form \(X\).
+
+\begin{mainthm}[Mixed cores]\label{thm:mixed}
+Fix \(0<K<\infty\), \(M\in\mathbb N\), \(\alpha,\beta,\theta>0\) and
+\(0\le C<\infty\). Let \(H\) range along a sequence of simple
+\(d\)-regular graphs on at most \(Kd\) vertices, \(d=2k-1\to\infty\).
+Suppose each graph has a partition into \(X_0\), of size \(o(d)\), and
+at most \(M\) original cores of the four types above, with these expansion
+constants and uniform \(o(d)\) errors. Perform the critical enlargement.
+Suppose each \(x\in X\) can then be assigned to an ordinary core with at
+least \(\theta d\) original neighbors of \(x\), or to a shore of a
+bipartite core with at least \(\theta d\) original neighbors of \(x\) on
+the opposite shore. For each pair of enlarged shores of sizes \(a,b\),
+write \(X_A,X_B\) for the exceptions assigned to them. Require
+\begin{equation}
+        |q|\le C,\qquad q=(a+|X_A|)-(b+|X_B|).                 \label{eq:q}
+\end{equation}
+Then \(\la(H)=k\) for all sufficiently large members of the sequence.
+The bipartite conclusion uses Corollaries~1.7 and~6.3 of Granet's
+preprint \cite{granet}.
+\end{mainthm}
+
+All error estimates are uniform over the vertices, labels and pieces to
+which they refer. With only ordinary cores the assignment exists for
+\(\theta=1/(2M)\), by counting original neighbors, and \eqref{eq:q}
+is vacuous. With bipartite cores both the neighbor condition and the order
+of the two operations matter. The bounds on exterior edges follow from
+the row conditions. In particular the theorem permits cuts of more than
+linear size.
+
+Section~\ref{sec:structure} reduces Theorem~\ref{thm:main} to the
+ordinary case of Theorem~\ref{thm:mixed}. Section~\ref{sec:pack} packs
+paths with prescribed ends and vertex sets. In Section~\ref{sec:exact}
+we spend the endpoint allowances so that this packing handles the cuts
+and leaves an even-regular Hamilton decomposition inside each augmented
+piece. Section~\ref{sec:nibble} gives a different approximate packing,
+using all the labels. Section~\ref{sec:limits} explains what prevents
+these constructions from proving an exact partition at every positive
+degree density.
+
+\section{A regular completion and its expanding pieces}\label{sec:structure}
+
+Adding edges between two copies of an irregular graph can create a
+bipartite subgraph of almost full regular degree. Instead, collect the
+missing incidences in cliques. Each clique vertex then has few neighbors
+outside its clique, a condition visible from either shore of a bipartite
+subgraph.
+
+\begin{lemma}[Regular completion]\label{lem:completion}
+Let \(G\) be simple on \(n\) vertices with \(\Delta(G)\le d\), where
+\(d\ge9\) is odd. For every integer \(1\le t<(d+1)/2\) there is a simple
+\(d\)-regular graph \(H\) containing two disjoint induced copies of \(G\)
+and satisfying
+\[
+  |V(H)|=2n+(d+1)\ceil{n/t},\qquad
+  b(H)\le\max\{b(G),(d+1)/2+2t\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Group \(V(G)\) into batches of size at most \(t\). Give each batch a
+fresh clique \(C\) indexed by \(\mathbb Z/(d+1)\mathbb Z\), and give its
+vertices \(v\) in \(G\) distinct indices \(j\in\{1,\ldots,t\}\). For
+\(r=d-d_G(v)\), take the \(r\) arcs \(a\to a+j\) with \(0\le a<r\).
+For each arc delete the underlying edge of \(C\) and insert
+\(v_1a,v_2(a+j)\), where \(v_1,v_2\) are the two copies of \(v\)
+(Figure~\ref{fig:bank}). Equality of two unordered deleted edges forces
+equal shifts up to sign. All shifts lie strictly between \(0\) and
+\((d+1)/2\), so the shift and then the tail agree. Within a shift all
+tails are distinct and all heads are distinct. Thus the insertions are
+simple even for \(r=d\). Each copy gains precisely its deficit and each
+clique vertex regains every lost incidence, with at most \(2t\) outside
+neighbors. The construction adds no edge between the two copies or
+within either copy.
+
+If a bipartite subgraph of minimum degree \(s>(d+1)/2+2t\) meets a
+clique, its opposite shore contains at least \(s-2t\) vertices of that
+clique. Any one of these forces at least \(s-2t\) on the first shore as
+well. The two disjoint subsets would contain more than \(d+1\) vertices.
+A subgraph avoiding the cliques has each component in a single copy of
+\(G\). This gives the obstruction bound, and counting the cliques gives
+the order.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  point/.style={circle,draw,fill=white,inner sep=2pt,minimum size=5pt}]
+ \draw[rounded corners=4pt,fill=black!3] (-4.8,-.56) rectangle (-3.05,.75);
+ \draw[rounded corners=4pt,fill=blue!4] (-2.1,-.56) rectangle (2.1,.75);
+ \draw[rounded corners=4pt,fill=black!3] (3.05,-.56) rectangle (4.8,.75);
+ \node at (-3.92,.50) {\(G_1\)}; \node at (3.92,.50) {\(G_2\)};
+ \node at (0,.50) {\(C=\mathbb Z/(d+1)\mathbb Z\)};
+ \node[point,label=below:\(v_1\)] (l) at (-3.92,.02) {};
+ \node[point,label=below:\(a\)] (a) at (-1.38,.02) {};
+ \node[point,label=below:\(a+j\)] (b) at (1.38,.02) {};
+ \node[point,label=below:\(v_2\)] (r) at (3.92,.02) {};
+ \draw[thick,blue!55!black] (l)--(a) (b)--(r);
+ \draw[densely dashed,gray,-{Stealth[length=2mm]}] (a)--(b);
+\end{tikzpicture}
+\caption{One deleted clique edge in shift \(j\) supplies one incidence
+to each copy of \(v\). The dashed arrow records which copy receives
+which end.}\label{fig:bank}
+\end{figure}
+
+\subsection{Splitting and critical enlargement}
+
+Here we derive the structure used in Theorem~\ref{thm:main}. More
+generally, consider any sequence of odd-regular hosts of order at most
+\(K'd\) for fixed \(K'\). Work on subsequences, starting with the whole
+host. In a current piece of minimum internal degree \(d-o(d)\), minimize
+\(e(S,\bar S)/(d|S|)\) over nonempty smaller sides. If its limit is
+positive, keep this piece. If the limit is zero, the minimizing side
+has mean crossing degree \(o(d)\). Some vertex has \(d-o(d)\) neighbors
+on that side, so both sides have linear order. The larger side also has
+mean crossing degree \(o(d)\). Delete every vertex with more than
+\(\gamma' d\) crossing edges, where \(\gamma'\to0\) slowly enough for
+only \(o(d)\) vertices to be deleted. Each surviving row loses \(o(d)\)
+neighbors, and each child has at least \(d-o(d)\) vertices. Every split
+increases the number of pieces, which is bounded in terms of \(K'\).
+Successive subsequences therefore give finitely many terminal pieces
+with a common positive \(\alpha\) in \eqref{eq:cut}.
+
+Take limits of their ratios of order to \(d\) and of the minimum
+same-part edge count over bipartitions divided by \(d|U|\). A positive
+second limit gives an ordinary core. At order ratio one this is a
+near-clique, since each row misses \(o(d)\) other vertices. At a zero
+second limit choose a minimizing bipartition and discard the \(o(d)\)
+vertices of within-shore degree above a slowly vanishing multiple of
+\(d\). Keep just the crossing graph. Each remaining row has lost
+\(o(d)\) edges or neighbors. For any surviving smaller side \(S\) the
+boundary loss is \(o(d)|S|\), so \(E_\alpha\) persists with a smaller
+fixed constant. Both shores have order at least \(d-o(d)\) by simplicity.
+Counting crossing edges from both sides gives \(|a-b|=o(d)\). At limiting
+total order ratio two the surviving graph misses \(o(d)\) opposite
+neighbors per row. These are exactly the two bipartite types. An ordinary
+core with fewer than \(d+1\) vertices can only be critical eventually
+on the chosen subsequence.
+
+All discarded vertices form \(X_0\), so an \(a_0\) as above exists.
+The critical enlargement is unambiguous since two disjoint original
+destinations cannot each contain more than \((1-\gamma)d\) neighbors.
+An original row has exterior degree at most \(a_0\), an absorbed row
+has exterior degree at most \(\gamma d\), and the entire exterior has
+\(O_{K'}(a_0d)\) edges by counting before enlargement. The near-cliques
+and near-complete bipartite graphs retain their defining density.
+To check \eqref{eq:cut} after enlargement, observe that in a complete bipartite graph a
+side meeting the shores in \(s,t\) vertices has boundary
+\(bs+at-2st\ge(\min(a,b)-(s+t)/2)(s+t)\). For a smaller side and
+\(a,b=(1+o(1))d\) the coefficient is at least \((1/2-o(1))d\).
+The clique estimate follows from \(|S|(|U|-|S|)\). In either case
+missing neighbors cost \(o(d)|S|\). A near-clique also has positive
+same-part density since a cut contains at most \(|U|^2/4\) edges.
+
+For a deficient enlarged ordinary core \(U\), of order \(m<d+1\), let
+\(U_0\) denote its original rows. Then \(|U_0|=d+o(d)\) and
+\(d+1-m=O(a_0)\). For \(x\in X\), at most \((1-\gamma)d\) neighbors
+are in \(U_0\), and at most \(|X_0|\) are nonoriginal. Thus at least
+\(\gamma d-O(a_0)\gg a_0\) neighbors are original rows outside \(U\).
+Here \(f\gg a_0\) means \(a_0/f\to0\).
+
+Two examples explain the choice of destinations. Take a \(K_{d-1}\)
+on \(U_0\), join every vertex of it to both \(x,y\), and attach \(x,y\)
+to the ends of a deleted edge in a disjoint \(K_{d,d}\), one to each
+end. This is \(d\)-regular. If the cut colors at \(U_0\) all return
+through \(x,y\) or miss the piece, each color needs two true endpoints
+inside \(U_0\), exceeding its \(d-1\) rows. For example, color the two
+distant exits alike, divide \(U_0\) into \(k-1\) pairs, and in color
+\(i\) join \(x\) to pair \(i\) and \(y\) to the next pair cyclically
+(\(k\ge3\)). Enlargement absorbs both \(x,y\) and gives
+\(K_{d+1}-xy\) with two exits. In contrast, delete a matching of
+\((d-1)/2\) edges in each of two copies of \(K_{d,d}\). Join all its
+exposed ends to one exceptional vertex in that copy, and join the
+exceptional vertices. Each has \((d-1)/2\) neighbors on each home shore
+and no original neighbor outside its piece. The bipartite enlargement
+test concerns a single shore.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from the ordinary case of Theorem~\ref{thm:mixed}]
+Use \(d=\Delta\) for odd \(\Delta\) and \(d=\Delta+1\) for even \(\Delta\).
+The threshold on \(\Delta\) allows \(d\ge9\). In
+Lemma~\ref{lem:completion} take \(t=\lfloor d/8\rfloor\). Since
+\(t\ge d/16\), the host has order \(O_K(d)\). The clique term is at most
+\(3d/4+1/2\le7d/8\). Thus \(b(H)\le(1-c)d\) with
+\(c=\min(\eta,1/8)>0\) in the nonvacuous range. In the splitting
+argument a bipartite core would itself be a bipartite subgraph of minimum
+degree \(d-o(d)\). Hence only ordinary cores occur. Each exception has
+\(d-o(d)\) original neighbors and so has an eligible destination in one
+of the boundedly many cores. Apply the ordinary case of
+Theorem~\ref{thm:mixed} and restrict the forests to one induced copy.
+For even \(\Delta\) the number is
+\((d+1)/2=\Delta/2+1=\lceil(\Delta+1)/2\rceil\), and for odd \(\Delta\)
+it is \((\Delta+1)/2\).
+
+Under the half-order hypothesis one can take \(K=2/(1+2\xi)\) and
+\(\eta=2\xi/(1+2\xi)\), since \(b(G)\le n/2\le\Delta/(1+2\xi)\).
+If either eventual statement failed there would be an infinite
+countersequence. The preceding subsequence argument would then give
+the desired partition on sufficiently large members of that very
+subsequence. This yields the asserted uniform thresholds.
+\end{proof}
+
+\section{Packing paths on prescribed vertex sets}\label{sec:pack}
+
+The local problem has two kinds of constraints. A path that enters a
+piece through a specified pair of vertices has prescribed ends. Other
+segments of the same color may already traverse the piece, so the path
+must also omit specified vertices. We first allow a fixed fraction of
+unused colors. This leaves enough edges to enforce both constraints and
+to retain expansion for a later decomposition.
+
+\subsection{Local data and expansion}
+
+Throughout this section \(d=2k-1\to\infty\), \(m=|V(J)|\le Kd\), and
+\(d-o(d)\le\delta(J)\le\Delta(J)\le d\). Assume \(E_\alpha\) for a
+fixed \(\alpha>0\). In the ordinary case require at least \(\beta dm\)
+same-part edges in every bipartition for fixed \(\beta>0\). In the
+bipartite case \(J\) has specified shores \(A,B\). Write
+\(\sgnsh_v=1\) on \(A\), \(\sgnsh_v=-1\) on \(B\), and
+\(\chi(S)=\sum_{v\in S}\sgnsh_v\). For labels \(i\) in an index set
+\(I\subseteq[k]=\{1,\ldots,k\}\), prescribe a set \(Z_i\) of omissions,
+a support \(S_i=V(J)\setminus Z_i\), and two distinct ends
+\(x_i,y_i\in S_i\). We require
+\begin{equation}
+ \max_{i\in I}|Z_i|=o(d),\qquad
+ \max_{v\in V(J)}
+       |\{i\in I:v\in Z_i\cup\{x_i,y_i\}\}|=o(d).             \label{eq:loads}
+\end{equation}
+In a bipartite graph the necessary shore rule is
+\begin{equation}
+               \chi(S_i)=(\sgnsh_{x_i}+\sgnsh_{y_i})/2.       \label{eq:shore}
+\end{equation}
+When a partition into \emph{all} \(k\) paths is sought, the local degree
+identity is also necessary. With \(\ind\) denoting an indicator, it reads
+\begin{equation}
+ d_J(v)=\sum_{i=1}^k b_i(v),\qquad
+ b_i(v)=2\ind_{v\in S_i}-\ind_{v\in\{x_i,y_i\}}.             \label{eq:identity}
+\end{equation}
+
+On a ground of order \(s\), the robust neighborhood \(\RN_\nu(S)\)
+consists of vertices with at least \(\nu s\) neighbors in \(S\).
+In a digraph count arcs from \(S\) into the vertex. The robust
+\((\nu,\tau)\) test requires \(|\RN_\nu(S)|\ge |S|+\nu s\) whenever
+\(\tau s\le|S|\le(1-\tau)s\). For balanced bipartite graphs take \(s\)
+to be a shore size, test sets on one shore and count neighbors on the
+other. We will obtain the test in both shore orders. A convention
+measuring the neighbor threshold against total order \(2s\) only changes
+\(\nu\) by a fixed factor.
+
+\paragraph{From cuts to robust neighborhoods.}
+For any fixed \(0<\tau<1/2\) the ordinary graph, or a balanced
+bipartite graph as above, passes the relevant tests for some fixed
+\(\nu>0\) eventually. To see this, suppose that on a subsequence the
+test fails for \(\nu\downarrow0\). Let \(S\) witness failure and
+\(T=\RN_\nu(S)\). Write \(e^*(S,T)\) for the number of ordered
+adjacent pairs from \(S\) to \(T\), allowing overlap. Then
+\(|T|\le|S|+o(d)\) and \(e^*(S,\bar T)=o(d^2)\). Comparing the degree
+sums on \(S,T\), with \(e^*(S,T)=e^*(T,S)\), gives
+\(|T|=|S|+o(d)\) and \(e^*(T,\bar S)=o(d^2)\). On opposite shores,
+\(S\cup T\) now has boundary \(o(d^2)\) with both sides of linear size.
+This contradicts \eqref{eq:cut}. On ordinary ground, both \(S\cap T\)
+and \(\overline{S\cup T}\) have boundary \(o(d^2)\). Neither has size
+close to \(m\), so each has order \(o(d)\). The remaining sets
+\(S\setminus T\) and \(T\setminus S\) each span only \(o(d^2)\) edges,
+by the same two incidence bounds. Extending them to a bipartition costs
+only \(o(d^2)\) further edges, contrary to the same-part hypothesis.
+The argument applies after deleting \(o(d)\) vertices and a graph of
+maximum degree \(o(d)\). These deletions cost \(o(d)|S|\) on a
+surviving smaller side and \(o(d^2)\) in the same-part bound.
+
+\paragraph{Sampling a reserve.}
+Place each edge independently in a reserve with fixed probability
+\(\sigma\in(0,1)\), and orient every other edge uniformly and
+independently. Both the undirected reserve and the directed bulk pass
+the preceding tests with a smaller fixed neighbor parameter. Indeed, for
+any fixed \(c_0>0\), every pair of sets with at least \(c_0d^2\) ordered
+incidences simultaneously retains at least half its expected count in
+each sample. Contributions from distinct underlying edges are independent
+and bounded by two. The failure probability \(\exp(-\Omega(d^2))\)
+dominates the \(\exp(O_K(d))\) pairs of sets. If \(\nu s/2\) old robust
+neighbors of a test set fell below a sufficiently small new threshold,
+those neighbors and the test set would violate the count, since their
+original incidence is at least \(\nu^2s^2/2\), up to rounding. This
+works for either directed shore order. Individual degrees in the reserve
+and both semidegrees in the bulk are within \(o(d)\) of their expectations
+simultaneously, for example with sampling deviations at most \(d^{2/3}\).
+
+\paragraph{Routing short connections.}
+We shall repeatedly join pairs of distinct vertices under the following
+conditions. There are \(N=o(d^2)\) requests in total, \(o(d)\) per label,
+and each vertex occurs as a link end \(o(d)\) times. A label may forbid
+\(o(d)\) other vertices, including the vertices of its earlier routes.
+After deleting these vertices and \(o(d)\) used edges at each remaining
+vertex, the working graph has minimum degree at least \(d/2\) and
+boundary at least \(\alpha d|S|/2\) on every smaller side. A ball reaches
+at least \(d/2\) vertices in one step and then grows by a factor at least
+\(1+\alpha/2\) while it has at most half the vertices, since maximum
+degree is at most \(d\). Two balls of more than half the order meet. Thus
+all connections have a common length bound \(D=D(K,\alpha)\).
+
+To justify the used-degree condition throughout, cap the number of
+internal visits to any vertex at \(B_0=\lceil\sqrt{N+1}\rceil\).
+At any stage at most \(DN/B_0=o(d)\) vertices have reached the cap.
+Forbid these as intermediates and \emph{allow both ends of the current
+request even if capped}. The used degree is at most twice the cap plus
+the number of earlier terminal uses, hence is \(o(d)\). This proves the
+induction. The bounded length of these simple paths keeps the
+same-label exclusions sublinear.
+
+\subsection{Paths with a fixed reserve}
+
+\begin{lemma}[Prescribed paths]\label{lem:pack}
+Fix \(0<\rho<1\) and the host constants above. For any selected set
+\(I\subseteq[k]\) of size at most \((1-\rho)k\), suppose the data of
+those labels satisfy \eqref{eq:loads} and, in the bipartite case,
+\eqref{eq:shore}. Eventually \(J\) contains edge-disjoint \(x_i y_i\)
+paths with vertex sets exactly \(S_i\) for every \(i\in I\). For any
+fixed sufficiently small test threshold the unused graph contains a
+robust spanning reserve on the ordinary ground, or on balanced shores
+obtained by discarding \(o(d)\) vertices. Its neighbor parameter is
+positive and fixed along the sequence. The bipartite packing uses
+\cite[Corollary~6.3]{granet}. Only the selected prescriptions enter the
+statement.
+\end{lemma}
+
+\begin{proof}
+First take ordinary or balanced bipartite ground. Choose
+\(0<\sigma<\rho/4\) and sample the reserve and the oriented bulk as
+above. For each \(i\) add a separate fictive directed chain from \(y_i\)
+to \(x_i\) through precisely \(Z_i\). With empty \(Z_i\) this is one
+arc. In the balanced case the signed size of the chain's vertex set is
+\[
+  \chi(Z_i\cup\{x_i,y_i\})
+  =-\chi(S_i)+\sgnsh_{x_i}+\sgnsh_{y_i}
+  =(\sgnsh_{x_i}+\sgnsh_{y_i})/2.
+\]
+This permits an alternating ordering with those two ends. Each fictive
+arc is a distinguished copy, even when its ordered ends agree with those
+of another arc. Each chain has \(o(d)\) arcs and each vertex occurs on
+\(o(d)\) chains.
+
+Here are the packing parameters. Pass to a subsequence with convergent
+order ratios. On ordinary ground put \(\delta_*=\lim(1-\sigma)d/(2m)\).
+The bulk has in- and outdegrees \((\delta_*+o(1))m\), and the gap between
+\(\delta_*\) and \(\lim (1-\rho)k/m\) is positive. Choose a fixed
+\(\zeta>0\) less than half that gap. For sufficiently small \(\tau\)
+the bulk is a robust \((\nu,\tau)\)-outexpander and has minimum
+semidegree at least \(\delta_*m/2\).
+Lemma~14.3 of \cite{ggklo} yields the stronger
+\((e,m^{-2})\)-robust \((\nu',4\tau)\)-outexpansion required by
+Theorem~14.2 there. In this strengthening a uniformly chosen set of
+any given size at least \(em\) induces a robust outexpander with
+failure probability at most \(m^{-2}\). Choose \(4\tau\) sufficiently
+small for the density, then \(\nu'>0\) sufficiently small for the
+transfer (using a sufficiently small positive lower bound on the semidegree
+fraction), and finally \(e>0\) sufficiently small for both results and
+for \(\zeta,\nu'\). The \(o(m)\) degree errors, the chain sizes and the
+number of chains at a vertex fit their respective \(em\) allowances.
+Theorem~14.2 packs up to \((\delta_*-\zeta)m\) cycles, each containing
+its own prescribed directed linear forest in the multiset union.
+
+For two shores of size \(s\), use \(\delta_*=\lim(1-\sigma)d/(4s)\).
+Almost regularity measures semidegree in units of \(2s\), whereas the
+forest size and occurrence allowances are \(es\).
+Corollary~6.3 of \cite{granet} packs up to \(2(\delta_*-\zeta)s\)
+cycles carrying the prescribed bipartite directed forests. Take \(\zeta\)
+below half the gap between \(\delta_*\) and \(\lim(1-\rho)k/(2s)\),
+a sufficiently small test threshold, the inherited robust parameter,
+and then \(e\). The theorem's out-expansion hypothesis is available in
+either shore order. In both cases \(|I|\) is within capacity. Delete
+each chain from its Hamilton cycle and discard its internal vertices.
+As each fictive copy was committed to its own cycle, all remaining arcs
+are real. They give the required paths and leave the reserve intact.
+The reserve parameter may be obtained uniformly from the cut and density
+bounds at the chosen threshold. The subsequence argument for the packing
+therefore implies the eventual assertion.
+
+Now suppose \(a=|A|>b=|B|\), and choose \(W\subset A\) of size \(a-b\).
+Counting edges from both shores gives \(a-b=o(d)\). A common deletion
+of \(W\) would remove vertices required by some labels, so first give
+those vertices their actual path edges. In label \(i\), choose two edges
+from each \(w\in W\cap S_i\) to \(B\), or one if \(w\) is a prescribed
+end. At \(w\) fewer than \(2|I|\le(1-\rho)(d+1)\) edges have already
+been used. Exclude \(Z_i\), the original endpoints on \(B\), and the
+stub neighbors already used for this label. This forbids \(o(d)\)
+additional vertices, so \(d_J(w)\ge d-o(d)\) leaves a choice. Any
+vertex of \(B\) receives at most \(|W|\) of these edges across all
+labels, by simplicity.
+
+For label \(i\), form a first block consisting of \(x_i\) and its stub
+if \(x_i\in W\), and otherwise just \(x_i\). Form the last block in reverse
+order at \(y_i\). Between them list the two-edge blocks through all other
+required vertices of \(W\). The blocks are disjoint in this label.
+Join successive blocks except at the last gap, using the short-connection
+argument in \(J-W\). At every join allow the two current ends, including
+capped ends, and exclude all other block vertices, omissions and previously
+routed vertices in that label. The total number of joins is
+\(O(|I|\,|W|)=o(d^2)\). The original endpoint load and stub simplicity
+give \(o(d)\) link-end uses per row on the balanced ground.
+
+We obtain disjoint paths \(P\) from \(x_i\) to \(u\) and \(Q\) from
+\(v\) to \(y_i\), with distinct \(u,v\in V(J-W)\). Either path may be
+a singleton. Define the precise middle support by
+\begin{equation}
+ S'_i=S_i\setminus
+  \bigl((V(P)\setminus\{u\})\cup(V(Q)\setminus\{v\})\bigr).
+                                                               \label{eq:middle}
+\end{equation}
+It lies in \(V(J-W)\) and meets \(P,Q\) only at \(u,v\), respectively.
+An alternating path from \(x_i\) to \(u\), after removing \(u\), has
+signed size \((\sgnsh_{x_i}-\sgnsh_u)/2\), also for a singleton. Using
+the analogous identity at \(v,y_i\) gives
+\(\chi(S'_i)=(\sgnsh_u+\sgnsh_v)/2\), including when both original
+ends lie in \(W\). The new omissions per label and their loads per row,
+including the new ends, are \(o(d)\) by the length bound, the cap, and
+the stub and original loads. Delete all used link edges on the balanced
+ground. The degree and expansion estimates survive. Apply the balanced
+case there, sampling its reserve after these deletions. Joining the exact
+middle path to \(P,Q\) covers precisely \(S_i\) without repeating a
+vertex, as illustrated in Figure~\ref{fig:concat}. Exchanging \(A,B\)
+handles the other sign of the imbalance.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  dot/.style={circle,fill=black,inner sep=1.7pt}]
+ \fill[blue!5,rounded corners] (-1.78,-.45) rectangle (1.78,.68);
+ \node at (0,.47) {\(S'_i\subseteq V(J-W)\)};
+ \draw[thick] (-4.6,0)--(-3.85,-.28)--(-3.1,0)--(-2.45,.20)--(-1.4,0);
+ \draw[very thick,blue!60!black] (-1.4,0)--(-.78,.14)--(-.22,-.11)--(.52,.12)--(1.4,0);
+ \draw[thick] (1.4,0)--(2.45,.20)--(3.1,0)--(3.85,-.28)--(4.6,0);
+ \foreach \x/\lab in {-4.6/x_i,-1.4/u,1.4/v,4.6/y_i}
+   \node[dot,label=below:\(\lab\)] at (\x,0) {};
+ \node[dot,label=below:\(w\)] at (-3.85,-.28) {};
+ \node at (-3,.50) {\(P\)}; \node at (3,.50) {\(Q\)};
+\end{tikzpicture}
+\caption{A required vertex \(w\in W\) uses real stubs in the prefix.
+Only the two exposed ends can occur again on the balanced middle
+support.}\label{fig:concat}
+\end{figure}
+
+\paragraph{A sublinear suffix.}
+For data on all \(k\) labels satisfying \eqref{eq:identity}, fix any
+order in advance. For each fixed \(j\ge2\) the first
+\(\lfloor(1-1/j)k\rfloor\) labels can eventually be packed. Choose
+increasing cutoffs for these eventual statements and let \(j\) increase
+along the sequence. The resulting suffix has size \(r=o(d)\), and
+\eqref{eq:identity} bounds the remaining degree at every vertex by \(2r\).
+The cutoffs can depend on the sequence. A polynomial rate and a fixed
+reserve parameter for this diagonal choice would require more.
+
+\section{Exact decomposition of the regular host}\label{sec:exact}
+
+We prove Theorem~\ref{thm:mixed}. For early colors we must coordinate
+paths on opposite sides of every cut. For late colors we want the pieces
+to be independent, with enough edges left inside each for Hamilton
+decomposition. At an exception this means choosing \emph{all} its late
+edges in one assigned piece. At a deficient near-clique it means creating
+enough odd cut counts before choosing the true endpoints.
+
+Fix
+\[
+ 0<\rho<\min\{\theta/8,\ 1/[100(C+2)],\ 1/100\},\qquad
+ R=2\floor{\rho d/2},\qquad p=k-R/2 .
+\]
+Use colors \(1,\ldots,p\) early and the remaining \(R/2\) late. Fix
+the late degree fraction \(c=\rho/(3K+3)\) now. For this \(c\) take
+the test threshold supplied by \cite[Theorem~1.2]{ko} and, only when
+bipartite cores occur, the one from \cite[Corollary~1.7]{granet}.
+Write \(\tau_*\) for their minimum. We require the early reserve in
+Lemma~\ref{lem:pack} to expand at a fixed test threshold
+\(\tau<\tau_*/2\), decreasing it further as needed for the approximate
+packing. In particular the early choice is made after \(c\) and the
+late thresholds are fixed.
+
+\subsection{Coloring the exterior and repairing cut parity}
+
+For every \(x\in X\) reserve \(R\) edges to its eligible original
+neighbors in the assigned piece. Two exceptions may select the same
+neighbor. They select different edges. All other exterior edges form
+the retained exterior \(F\), with \(d_F(x)=d-R=2p-1\) and
+\(|E(F)|=O_K(a_0d)\). Every core row has degree \(o(d)\) in \(F\).
+In a color, a \emph{port} is an incidence of a retained exterior edge
+at a core row.
+
+For a deficient ordinary \(U\) put \(t_U=d+1-|U|\). Each original row
+of \(U_0\) has at least \(t_U\) exits from \(U\) before reservation.
+An \(x\) assigning to \(U\) reserves fewer than half its edges to
+\(U_0\). Exits from \(U_0\) to every other exception and to other core
+rows are retained. Consequently
+\begin{equation}
+ M_U:=\sum_{u\in U_0}d_F(u)\ \ge\ t_U|U_0|/2.                 \label{eq:retained}
+\end{equation}
+This is an aggregate retained cut-incidence bound on \(U_0\). Reservations
+can be concentrated at a single original row. At an exception incident
+with \(U\) we also need retained edges to original rows \emph{outside}
+\(U\). If it assigns to \(U\), the outside supply
+\(\gamma d-O(a_0)\) from Section~\ref{sec:structure} survives. If it
+assigns elsewhere, at least \(\theta d-R\) original neighbors there
+remain. In both cases we have \(g\) such neighbors with \(a_0=o(g)\),
+uniformly.
+
+\paragraph{A proper coloring on core rows.}
+Split each \(x\) into two clones of degrees \(p,p-1\), putting all
+edges within \(X\) on the lower-degree clones at both ends. This is
+possible since \(|X|=o(d)\), and the resulting graph is simple. Its
+degree-\(p\) vertices are independent. Fournier's theorem gives a proper
+\(p\)-edge-coloring at maximum degree \(p\), since the vertices of
+maximum degree induce a forest \cite{fournier}. At smaller maximum degree
+Vizing's bound suffices \cite{vizing}. On merging the clones, each
+exception has degree one in a unique color and two in all others. A
+monochromatic cycle could contain no core row since the coloring there
+is proper. The same-color edges within \(X\) form a matching through the
+low clones. Thus each color is a linear forest.
+
+\paragraph{Balancing before the merge.}
+On the split graph mark each ordinary core and each individual
+bipartite shore. For a deficient ordinary core use instead the two
+disjoint marked sets \(U_0\) and \(U\setminus U_0\), omitting an empty
+one. Write \(c_i(T)\) for the unsigned number of incidences of color
+\(i\) in a marked set \(T\). Among proper colorings minimize
+\(\sum_{T,i}c_i(T)^2\). We claim that in each group the counts have
+range at most two.
+
+For two colors only ends of alternating path components contribute to
+their difference in a group. Mark the sign of each such end according
+to its color. Within each group link as many opposite ends as possible.
+The links join alternating paths into chains or circuits, leaving only
+majority signs free within each marked group. If a difference has
+magnitude \(s\ge3\), start at a free majority end and interchange the
+two colors on its entire chain. The chain has a second free end.
+Linked ends cancel in the change of differences. If both free ends are
+in the starting group, its magnitude falls to \(|s-4|<s\). Otherwise
+it falls by two, and any other marked group touched at a free end
+changes from magnitude \(j\ge1\) to \(|j-2|\le j\). Unmarked ends
+contribute nothing. The sum of the two counts in each group is fixed,
+so the objective strictly decreases, a contradiction. Since all group
+means are \(O_K(a_0+1)\) and the number of groups is bounded, each name
+meets only \(O_{K,M}(a_0+1)\) core rows. Merge the clones after this
+balancing.
+
+\paragraph{Creating odd counts.}
+An ordinary core of size \(m<d+1\) will need at least \(t_U=d+1-m\)
+colors with an odd number of ports. Process the deficient cores in any
+order. Once a core has enough odd names protect \(t_U\) of them for
+the rest of the construction. Never use a modified name again. At a
+core still below its target also forbid its presently odd names.
+The number forbidden is \(O_{K,M}(a_0)\), since each operation below gains
+two odd names at the current core and the sum of all targets is
+\(O_M(a_0)\).
+
+A name has at most \(M_U/p+O(1)\) incidences on \(U_0\) by its
+separate marking and the bounded one-time changes below. Hence the
+forbidden names account for \(o(M_U)\) incidences there, using
+\eqref{eq:retained}, \(t_U\ge1\), and \(p=\Theta(d)\). Choose a
+retained edge \(uv\) at an original \(u\in U_0\) in a fresh even name
+\(i\). If \(v\) is a core row it lies outside \(U\), whose interior is
+induced. Recolor \(uv\) with another fresh even name \(j\) absent at
+both ends. Together the ends and the forbidden list exclude \(o(d)\)
+names.
+
+If \(v=x\in X\), seek a retained \(xw\) of a fresh even name \(j\ne i\)
+with \(w\) an original row outside \(U\), \(j\) absent at \(u\) and
+\(i\) absent at \(w\). There are at least \(g\) candidate neighbors.
+Only \(O_{K,M}(a_0+1)\) core rows carry \(i\), and only \(O(a_0)\)
+names occur at the \emph{original} row \(u\). Each excluded name rules
+out at most two edges at \(x\). A choice remains, and we exchange
+\(i,j\) on \(ux,xw\). Both operations turn two even counts at \(U\)
+odd, preserve properness at core rows and preserve all color degrees
+at exceptions. The matching condition inside \(X\) is untouched.
+A changed name alters any one marked count by at most two in its
+entire use, so the row bound per name persists throughout. This proves
+the claimed repair, including the bounds used inductively. Only \(o(d)\)
+names are modified over all pieces.
+
+\subsection{Endpoint counts and placement}
+
+Each core row will be \emph{spent} if its unique degree-one color is
+early, and \emph{blank} otherwise. First allocate slots for the spent
+rows, then decide which rows take them. In an ordinary core of order
+\(m\), leave \(R\) blanks. An odd cut color needs an odd number of true
+endpoints and an even cut color an even number, so that its total
+number of terminals is even. Give one slot to each odd name and two
+to each even one. If \(o\) names are odd this costs \(2p-o\), leaving
+\[
+             (m-R)-(2p-o)=m-(d+1)+o\ \ge0 .
+\]
+The inequality is the parity repair when \(m<d+1\). The sum of the
+early cut counts is \(dm-2e(H[U])-R|X_U|\equiv m\pmod2\), where
+\(X_U\) consists of the exceptions assigned to \(U\). Thus the
+remaining allowance is even. Distribute it in pairs as evenly as
+possible over the \(p\) names. Multiplicities stay bounded.
+
+In a bipartite core set \(h=a-b=o(d)\). Write \(u_A(i),u_B(i)\)
+for its two port counts, counting both ends of an exterior edge within
+a shore. If \(s_A(i),s_B(i)\) are the numbers of true endpoints,
+counting the desired interior degrees on each shore gives
+\begin{equation}
+ s_A(i)-s_B(i)=D_i,\qquad D_i=2h-u_A(i)+u_B(i).                \label{eq:diff}
+\end{equation}
+The full exterior incidence difference is \(dh\). The set-aside
+incidence difference on the core is
+\(R(|X_B|-|X_A|)=R(h-q)\), by the opposite-shore assignment. Therefore
+\begin{equation}
+        \sum_{i=1}^p D_i=2ph-dh+R(h-q)=h-Rq.                  \label{eq:diffsum}
+\end{equation}
+Before repair, the range of the \(D_i\) is at most four. Indeed, the difference
+between any two entries is bounded in absolute value by the range two
+on \(A\) plus the range two on \(B\). The mean has absolute value at most
+\((|h|+RC)/p<1/4\) eventually. Each repair changes either shore count
+of a modified name by at most two, and each name is modified at most
+once. Thus each \(D_i\) changes by at most four and the range after
+repair is at most twelve. In particular it is \(O(1)\).
+
+Choose the numbers \(w_A,w_B\) of blanks by
+\[
+ (w_A,w_B)=
+ \begin{cases}
+     (Rq,0) & q>0,\\
+     (0,-Rq)& q<0,\\
+     (R,R)  & q=0 .
+ \end{cases}
+\]
+They fit since \(a,b\ge d-o(d)\). They give spending difference
+\((a-w_A)-(b-w_B)=h-Rq\), exactly \eqref{eq:diffsum}. The minimum
+allocation we use in color \(i\) is
+\[
+     (D_i^++z_i,\ D_i^-+z_i),\qquad
+     D_i^\pm=\max\{\pm D_i,0\},\qquad z_i=\ind_{|D_i|\le1}.
+\]
+It supplies at least two true endpoints. To bound its total cost, first
+use the initial counts. Range four and absolute mean below \(1/4\)
+exclude magnitudes of five or more. If all magnitudes are at most three,
+each cost is at most three. If a four occurs in absolute value, all
+entries have one weak sign, so their total cost is at most
+\(2p+|\sum_iD_i|<3p\). Repair changes \(o(d)\) entries by \(O(1)\).
+The final cost is therefore at most \(3p+o(d)\), whereas the available
+spending is at least \(2d-o(d)-R\max(2,C)>3p+o(d)\) with a linear
+margin. After the minimum allocation the two residual shore balances
+are \emph{equal} by \eqref{eq:diffsum}. Their sum is nonnegative, so
+each shore can pay its allocation. Distribute the common excess evenly
+in pairs consisting of one slot on each shore. This keeps the number
+of slots per color bounded in terms of the fixed constants.
+
+Place the slots and blanks by a permutation of \emph{each whole enlarged
+ordinary core} and, separately, of \emph{each individual enlarged
+bipartite shore}. A colored slot must avoid its own exterior color.
+Minimize conflicts over these permutations. A conflicting slot of name
+\(i\) can move to all but \(o(d)\) positions, since \(i\) has \(o(d)\)
+ports. The colors present at its current row exclude only \(o(d)\)
+slots that might move back, by bounded multiplicity. A blank can
+always move back. The domain contains \(\Omega(d)\) rows, so an exchange
+strictly reduces conflicts. The finer division \(U_0,U\setminus U_0\)
+was needed only to balance cut incidences. The latter subset could have
+just one row. The remaining exceptions are outside the placement domains.
+
+\subsection{Euler transitions and the late decomposition}
+
+Fix an early color. Suppress each nontrivial exterior path to an edge,
+placing its core ports at their piece vertices and keeping an exceptional
+endpoint as a leaf. Set aside exterior paths missing the cores, which
+are already complete. Keep both incidences of a loop at a piece. Attach
+a new leaf at the appropriate piece for each true core endpoint of the
+color. A piece now has even degree. This follows from the ordinary cut
+parity and, on bipartite pieces, from the terminal-count difference
+\(u_A(i)+s_A(i)-u_B(i)-s_B(i)=2h\). Each piece has at least one true
+leaf. This last property prevents a component of the multigraph from
+having only closed traversals.
+
+In each component containing a piece, identify all its leaves to a
+single vertex. Its degree is even by the handshake identity. Take an
+Euler circuit and split it at every visit to that vertex, restoring
+the original leaves. Its visits to each piece prescribe pairs of
+terminals. If the pairs are joined by disjoint paths spanning that
+piece in the given color, the resulting global components are paths.
+Indeed a trail may revisit a piece, but its different traversals use
+different rows, all ports and true endpoints of this color are distinct,
+and the exterior paths were disjoint. The same observation explains
+why pairing the ports independently at different pieces can close a
+cycle even when every local parity holds.
+
+Retain one pair \(x_i,y_i\) per piece and early color. Route all other
+pairs by the short-connection argument in Section~\ref{sec:pack}.
+Each piece requires \(O_{K,M}(|E(F)|+d)=o(d^2)\) short paths in total,
+with \(o(d)\) terminals in any label and at most \(d_F(v)+1=o(d)\)
+terminal uses of a row. Exclude all other terminals and all previously
+routed vertices of the same label. Both current ends are allowed, even
+if capped. Remove the edges of the short paths from the interior to
+obtain \(J\). For label \(i\), let \(Z_i\) be all vertices of its
+short paths, including their ends. The loads \eqref{eq:loads} follow
+from the cap and the terminal bounds. Each routed bipartite path removes
+half the sum of its two end signs from the signed order of its support.
+The original signed terminal sum was \(2h\), so the remaining support
+has signed size \((\sgnsh_{x_i}+\sgnsh_{y_i})/2\).
+The used edges have maximum degree \(o(d)\), preserving the host
+hypotheses. As \(p\le(1-\rho/2)k\) eventually,
+Lemma~\ref{lem:pack} supplies each retained pair with an exact path on
+its remaining support, using margin \(\rho/2\) and the chosen reserve
+threshold. This realizes all early forests. No prescription of a late
+path was needed.
+
+In the early forests a spent core row has used \(2p-1\) edges, a blank
+has used \(2p\), and an exception has used \(2p-1\). At a port the
+interior and exterior contributions in its color total two. The residual
+degrees are consequently \(R,R-1,R\), respectively. Each residual
+edge is internal to one piece after the assigned exceptions are included.
+In a bipartite piece it crosses the assigned shores. We can now regularize
+these residuals with dummy vertices as follows.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Residual piece & New vertices and their neighborhoods\\
+\midrule
+Ordinary & One dummy adjacent to the \(R\) blanks.\\
+Bipartite, \(q>0\) & \(q\) dummies on \(B\), splitting the \(Rq\) blanks of \(A\) into \(R\)-sets.\\
+Bipartite, \(q<0\) & \(-q\) dummies on \(A\), splitting the \(-Rq\) blanks of \(B\) into \(R\)-sets.\\
+Bipartite, \(q=0\) & One dummy per shore, each adjacent to the \(R\) opposite blanks.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every augmented graph is simple and even \(R\)-regular, and its
+bipartite shores, if present, have equal size. The reserve spans all
+but \(o(d)\) vertices of the augmented graph. A test set at the late
+threshold \(\tau_*\) restricts on the reserve to a set in the range
+for \(\tau\), since the order and the tested size both change by \(o(d)\).
+The old robust neighbors retain their required incidences at a smaller
+fixed neighbor parameter and their linear surplus absorbs all \(o(d)\)
+added or missing vertices. On bipartite ground this applies in each
+shore order. Since \(R\ge c|V|\) on the augmented ground eventually,
+K\"uhn--Osthus \cite[Theorem~1.2]{ko} gives a Hamilton decomposition of
+each ordinary residual with its dummy. Granet \cite[Corollary~1.7]{granet}
+gives the same conclusion for each augmented bipartite residual, where
+the degree threshold is measured against one shore.
+
+Each of the \(R/2\) Hamilton cycles contains at least one dummy. Deleting
+the dummies therefore produces linear forests and exhausts precisely
+the real residual edges. Use the same late names in any order across
+disjoint pieces. Together the \(p+R/2=k\) colors partition \(E(H)\).
+Maximum degree \(2k-1\) gives the reverse inequality and completes the
+proof of Theorem~\ref{thm:mixed}. \hfill\(\square\)
+
+\section{A path nibble using every label}\label{sec:nibble}
+
+An alternative to completing one prescribed path at a time is to place
+short paths in every label. The neglected edges should have small
+\emph{maximum} degree. This requires nearly uniform coverage even at
+vertices omitted unusually often, as their exceptional loads may tend
+to zero as a fraction of \(d\) arbitrarily slowly. To obtain that
+uniformity we weight a candidate path first and distribute its weight
+only afterwards among its eligible labels.
+
+\begin{lemma}[Path nibble]\label{lem:nibble}
+Let \(J\) have the order and degree bounds of Section~\ref{sec:pack},
+with all \(k\) labels satisfying \eqref{eq:loads} and \eqref{eq:identity}.
+Fix \(0<\lambda<1\) and an integer \(l\ge1\) with
+\((1+1/l)(1-\lambda)<1\). For any \(R_0\subseteq J\) with
+\(\Delta(R_0)=o(d)\), there is a choice of an independent
+\(\lambda\)-sample \(\Gamma\) of the remaining edges such that
+\(J_0=J-R_0-\Gamma\) contains edge-disjoint forests \(Q_1,\ldots,Q_k\)
+with the following properties.
+\begin{enumerate}
+\item Every nontrivial component of \(Q_i\) is an \(l\)-edge path in
+      \(S_i\setminus\{x_i,y_i\}\).
+\item On \(S_i\), including its isolates, \(Q_i\) has at most
+      \((\lambda+o(1))|V(J)|\) components.
+\item The leftover \(L=J_0-\bigcup_i E(Q_i)\) satisfies
+      \(\Delta(L)=O(d^{1-\kappa})\) for a constant \(\kappa=\kappa(l)>0\).
+\end{enumerate}
+If \(J\) satisfies \(E_\alpha\), the reserve \(\Gamma\) can simultaneously
+be chosen to satisfy \(E_{\lambda\alpha/3}\). The packing itself requires
+only the degree and prescription conditions.
+\end{lemma}
+
+\begin{proof}
+Independent sampling gives \(d_{J_0}(v)=(1-\lambda+o(1))d\) uniformly.
+Under \(E_\alpha\), a smaller side of size \(j\) still sends at least
+\((\alpha-o(1))dj\) edges across its cut after \(R_0\) is deleted.
+The probability of retaining less than half the expected count is
+\(\exp(-\Omega(dj))\). Summing over at most \(\binom{Kd}{j}\) choices
+and then over \(j\) proves the reserve assertion. Fix such a sample.
+Write \(m=|V(J)|\), \(m_0=|E(J_0)|\), and \(T_i=Z_i\cup\{x_i,y_i\}\).
+
+Construct a hypergraph whose vertices are the real edges of \(J_0\)
+and the slots \((v,i)\). An unoriented simple \(l\)-edge path \(P\)
+avoiding \(T_i\) gives one hyperedge consisting of its \(l\) real edges
+and the \(l+1\) slots \((v,i)\) for \(v\in V(P)\). The uniformity is
+\(r=2l+1\). A matching automatically gives edge-disjoint paths globally
+and vertex-disjoint paths in each label.
+
+Start a length-\(l\) random walk from the stationary distribution
+\(\pi(v)=d_{J_0}(v)/(2m_0)\), scaling its probability law by \(m_0/l\).
+Discard walks which repeat a vertex. Combine the two orientations of each
+surviving path and divide its weight equally among its eligible labels.
+There are \(k-o(d)\) or more eligible labels uniformly, by fixed \(l\)
+and the row bound in \eqref{eq:loads}. Denote the resulting hyperedge
+weights by \(\omega(h)\).
+
+Each walk step uses a uniform undirected edge. Thus the initial
+occurrence mass of any edge is exactly one. Given an oriented occurrence
+at a fixed position, reversibility lets us expose independent walks
+outwards from its ends, reversing the past. At each further step only
+\(O(l)\) previously exposed vertices can cause a collision, among at
+least \(\delta(J_0)\) choices. In all the collision and codegree estimates
+below the constants may depend on \(l,K,\lambda\), since
+\(1/\delta(J_0)=O(1/((1-\lambda)d))\). Discarding repeated vertices
+therefore leaves mass between \(1-O(1/d)\) and one on \emph{each} real
+edge. Splitting among allowed labels preserves that mass. In contrast
+the initial occurrence mass of \(v\) is
+\((l+1)d_{J_0}(v)/(2l)\), giving slot mass at most
+\[
+ \frac{(l+1)d_{J_0}(v)}{2l(k-o(d))}
+ \le (1+1/l)(1-\lambda)+o(1)<1 .
+\]
+For a fixed \(i\), stationarity and \(|T_i|=o(d)\) give probability
+\(o(1)\) of hitting \(T_i\), uniformly in \(i\). Nonsimple walks have
+probability \(O(1/d)\). Division by between \(k-o(d)\) and \(k\) eligible
+names consequently gives total mass \((1+o(1))m_0/(lk)\) to each label.
+
+The mass on two distinct hypergraph vertices is \(O(1/d)\). For two
+real edges, condition on a position and orientation of the first. Each
+fresh step traverses the second with probability at most
+\(2/\delta(J_0)\). For an edge and a slot use the \(1/(k-o(d))\) upper
+bound for a specified label. Two slots of different labels are
+incompatible. For slots \((v,i),(w,i)\) with \(v\ne w\), condition on a
+position of \(v\). Seeing \(w\) elsewhere costs \(O(1/d)\) by exposing
+steps in both directions. Multiply this by the \(O(d)\) occurrence
+mass of \(v\) and by the \(O(1/d)\) label share. Finally each individual
+hyperedge has weight \(O(d^{-l})\) by the stationary oriented-edge
+probability, the \(l-1\) subsequent steps, the scaling and the label
+share.
+
+We pass to a simple unweighted hypergraph by retaining \(h\)
+independently with probability \(t\omega(h)\), \(t=\sqrt d\). These
+probabilities are at most one eventually. With
+\(D=\lceil t+2t^{2/3}\rceil\), there is a realization in which all
+real-edge degrees are \(t+O(t^{2/3})\), maximum degree is at most \(D\),
+all codegrees are at most \(D^{1/2}\), and each label has
+\((1+o(1))tm_0/(lk)\) hyperedges. Indeed the degree means are at most
+\(t\) and on real edges at least \(t(1-O(1/d))\). Pair means are
+\(O(t/d)\), and label means have order \(td\). Chernoff bounds applied
+to these sums suffice, since there are only polynomially many degrees,
+pairs and labels. The number of candidate hyperedges is also polynomial
+for fixed \(l\).
+
+Apply the weighted matching theorem of Ehard, Glock and Joos
+\cite[Theorem~1.2]{egj} to this sampled hypergraph. Set
+\(\delta_0=1/2\) and \(a=\delta_0/(50r^2)\). The maximum codegree is
+at most \(D^{1-\delta_0}\). The numbers of edges and of tests below are
+less than \(\exp(D^{a^2})\) for large \(d\). For each row \(v\), give
+a hyperedge weight equal to its number of real edges incident with \(v\).
+The maximum test value is two and the total is
+\((t+O(t^{2/3}))d_{J_0}(v)\) by the individual real-edge degrees. For
+each label use its indicator test, with total
+\((1+o(1))tm_0/(lk)\). All these totals have order \(td\), exceeding
+\(D^{1+\delta_0}\) times their respective maximum test values. The
+theorem gives a matching that attains \((1\pm D^{-a})/D\) times each
+test total simultaneously.
+
+The degree left uncovered at any row is
+\(O(d(t^{-1/3}+D^{-a}))\). In particular \(\kappa(l)=a/4\) works,
+independently of the fixed reserve fraction. In each label the matching
+supplies \((1+o(1))m_0/(lk)\) paths. A forest on \(S_i\) containing
+\(j\) disjoint \(l\)-edge paths and otherwise isolates has
+\(|S_i|-lj\) components. Since \(m_0/k=(1-\lambda+o(1))m\), this gives
+the claimed component bound.
+\end{proof}
+
+For a prescribed bound \(\varepsilon d\) on the component count one
+may take \(\lambda<\varepsilon/(2K)\) and then a sufficiently large
+fixed \(l\). Counting slots also explains the role of the reserve.
+With \(k\) labels, tilings by vertex-disjoint \(l\)-edge paths can use at
+most \(kml/(l+1)\) edges. For \(|E(J)|=(1-o(1))km\), a fixed \(l\)
+would leave a linear average degree outside the tilings if all edges
+were placed in the bulk.
+
+\section{The exact partition problem and its obstructions}\label{sec:limits}
+
+The full local question asks for a partition into all \(k\) prescribed
+paths under \eqref{eq:loads}, \eqref{eq:identity} and, on bipartite
+ground, \eqref{eq:shore}. Such a result would imply \eqref{eq:lac}
+for every fixed \(\varepsilon>0\) and \(\Delta\ge\varepsilon n\) at
+sufficiently large order. Indeed Lemma~\ref{lem:completion} still gives
+order \(O_\varepsilon(d)\) without a gap in \(b(G)\). Split the host
+as in Section~\ref{sec:structure} and use the full palette \(p=k\)
+on the exterior, with no reservations at exceptions. The aggregate
+and outside-supply bounds at deficient ordinary cores then hold before
+any assignment. Apply the parity repair and spend all core rows.
+The ordinary parity is as before and the bipartite difference sum is
+now \(h\), with mean \(o(1)\). Both shore balances agree after the minimum
+slot allocation and \(a+b\ge2d-o(d)\) suffices. The Euler transitions
+and short paths leave one prescribed pair per color in each core.
+Each row had exactly one endpoint allowance across the full palette,
+and each short path discharges the exact local requirements on its own
+vertices. Thus the residual satisfies \eqref{eq:identity}. It would
+suffice to solve the local problem for one choice of these data.
+
+\subsection{What degrees leave undetermined}
+
+For the forests from Lemma~\ref{lem:nibble}, the unmet degrees are
+\(b_i(v)-d_{Q_i}(v)\ge0\). Their sum is the remaining degree
+\(d_{R_0}(v)+d_\Gamma(v)+d_L(v)\) by \eqref{eq:identity}.
+An exact extension of these particular forests must assign the remaining
+edges their required degrees and connect the components of \(Q_i\) on
+\(S_i\) in each color. For sufficiency, contract these components.
+The number of added edges is one less than the number of
+components, since the final color has \(|S_i|-1\) edges. Connectivity
+forces a tree, and the prescribed degrees force a path. Even a triangle
+alongside a three-vertex path has the same degrees as a six-vertex path
+with the specified two ends.
+
+\paragraph{A blocked rectangle exchange.}
+An alternating rectangle exchanges the two opposite edges of one color
+on a four-cycle with the opposite two of another. Here is a family in
+which every other color is already a path, yet the defective color lies
+on no such rectangle. Choose \(p\equiv1\pmod4\), \(p\ge17\), and
+index two shores modulo \(s=3p\). A shift \(t\) joins \(A_j\) to
+\(B_{j+t}\) for every \(j\). Give red the shifts \(0,p\), deleting
+\(A_0B_0\). Red consists of one path and \(p-1\) six-cycles.
+For each \(0\le g\le2\) and \(0\le j\le(p-3)/2\) use one other
+color on shifts \(t=gp+2j+1,t+1\). Their Hamilton cycle follows
+\(A_z,B_{z+t+1},A_{z+1},\ldots\). Start it at \(z=6j\), omit its
+first 18 vertices, and retain the path on the remaining sequence.
+
+Give each color the support and the two degree-one ends so obtained.
+This gives the degree identity and the shore rule also for red. The
+untrimmed union misses just shift \(2p\). The nine omitted \(A\)-indices
+per path start at \(6j\), and the nine omitted \(B\)-indices start at
+\(8j+2+gp\). In layer \(g=0\) these intervals cover both shores, and
+over the three layers each row is omitted or used as an end only
+\(O(1)\) times. Thus the real degrees are between \(d-O(1)\) and \(d\)
+for \(k=1+3(p-1)/2\) and \(d=2k-1\). Only \(O(1)\) neighbors per row
+are missing from the complete bipartite graph, so cut expansion holds.
+In a rectangle the sums of the shifts of opposite edge pairs must agree
+modulo \(s\). The red sum is zero modulo \(p\). For any other color
+the sum modulo \(p\) is \(2t,2t+1\) or \(2t+2\), with \(t\bmod p\)
+odd and in \([1,p-2]\). None vanishes, since \((p-1)/2\) is even.
+This rules out an immediate two-color rectangle move involving red.
+
+\subsection{A Hamilton decomposition can split a prescribed chain}
+
+After exact paths for some early labels, the remaining degree at \(v\)
+is \(2r-2|\{i\text{ late}:v\in Z_i\}|-
+|\{i\text{ late}:v\in\{x_i,y_i\}\}|\), where \(r\) labels remain.
+On ordinary or balanced bipartite ground the fictive chains restore
+regular degree \(2r\). To recover the specified paths each chain must
+occur intact in a distinct Hamilton cycle. The next two examples give
+both outcomes for the very same prescribed input.
+
+\paragraph{Complete bipartite augmentation.}
+Let \(k\ge5\) be odd, \(s=2k\), and \(d=2k-1\). In \(K_{s,s}\) the
+shifts \(2i,2i+1\), for \(0\le i<k\), partition the edges into Hamilton
+cycles. In cycle \(i\) mark the four-edge chain
+\[
+ A_{2i},\ B_{4i+1},\ A_{2i+1},\ B_{4i+2},\ A_{2i+2}
+ \qquad\text{(indices modulo \(s\)).}
+\]
+Delete the marked edges, prescribing their two ends and omitting the
+three internal vertices in that label. Each even \(A\)-vertex is an end
+twice, and each odd one is internal once. The pairs of \(B\)-indices
+partition that shore since \(k\) is odd. Each row loses two edges,
+leaving \(J\) regular of degree \(d-1\) with bounded prescription
+loads. Its original cycles minus their chains give the required paths.
+
+Fix the first two marked edges \(uv,vw\) of cycle zero. Transpose \(w\)
+with a neighbor of \(v\) on cycle one, fixing \(u,v\). This permutation
+within a shore gives another Hamilton decomposition of the same complete
+augmentation. With the marked edges held fixed, \(uv\) now lies in cycle
+zero and \(vw\) in cycle one. No relabeling makes that chain whole.
+
+\paragraph{Complete ordinary augmentation.}
+For \(k=2m+1\ge5\) put \(s=2k\). On
+\(\{\infty\}\cup\mathbb Z/s\mathbb Z\), take the \(k\) cycles through
+\(\infty\) and the translates by \(0\le i<k\) of
+\[
+             0,-1,1,-2,2,\ldots,k-1,-k .
+\]
+The finite edges in translate \(i\) exhaust the pairs with sums
+\(2i-1,2i\bmod s\), since there are \(k\) pairs of the first kind and
+\(k-1\) of the second. The two neighbors of \(\infty\) are \(i,i-k\).
+This proves the decomposition of \(K_{2k+1}\). Mark the chain
+\((-k,\infty,0)\) in the first cycle. In each other translate mark the
+four consecutive vertices
+\[
+            i-m,\quad i+m,\quad i-m-1,\quad i+m+1 .
+\]
+The two negative offsets as \(1\le i\le2m\) cover \([-m,m]\), and
+the two positive ones cover \([m+1,3m+1]\). Together these intervals
+represent every residue, with bounded multiplicity. Thus each vertex
+loses at least one and only \(O(1)\) incidences when the marked chains
+are deleted. The resulting degrees lie between \(d-O(1)\) and
+\(d=2k-1\), and the prescription loads are bounded. As before the
+original cycles yield a compatible solution, whereas transposing \(0\)
+with a neighbor of \(\infty\) on the second cycle splits the first
+chain. Both families obstruct the use of an arbitrary Hamilton
+decomposition on the complete augmentation.
+
+\paragraph{How many colors may miss the cut?}
+Take two copies of \(K_{d,d-h}\), where \(d=2k-1\) and \(1\le h<d\).
+Join their larger shores by \(h\) edge-disjoint perfect matchings. The
+result is simple and \(d\)-regular. In a decomposition into the
+\emph{target \(k=(d+1)/2\) linear forests}, suppose \(r\) colors
+miss this cut. For such a color let \(e_A,e_B\) count its true endpoints
+on the larger and smaller shore of one block. Counting its internal
+degrees on the two shores gives \(2d-e_A=2(d-h)-e_B\). Each vertex is
+an endpoint in only one color. Summing \(e_A-e_B=2h\) yields
+\begin{equation}
+                         2rh\le d .                            \label{eq:barrier}
+\end{equation}
+Thus even for \(h=o(d)\) tending to infinity, a fixed positive fraction
+of the colors cannot be reserved for independent completion inside
+these two blocks. Late colors using cut edges are outside this argument.
+
+\subsection{Finite local trades at maximum degree seven}
+
+For comparison, a local obstruction also arises at the first open odd
+degree after the quintic result of Enomoto and P\'eroche \cite{ep}.
+In a 7-regular graph remove a spanning forest of nontrivial paths with
+as few components as possible, called a \emph{minimum peel}. To obtain
+such a spanning forest, take a perfect matching in the regular bipartite
+double cover. Its permutation cycles each yield a nontrivial path.
+Residual degrees are five and six. The degree-six vertices, the
+path ends, induce a matching and isolated vertices, since an edge between
+ends of distinct paths could join them. Properly color the residual
+with six labels using \cite{fournier,vizing}, then group the labels in
+pairs \(A=\{0,1\}, B=\{2,3\}, C=\{4,5\}\). The defect is the number of
+cycles in the three paired unions. A trade on a subset of labels may
+properly refactor their entire edge union, anywhere in the graph.
+
+\paragraph{Three labels can all be trapped at bridges.}
+Use a block \(J_9\) on \(0,\ldots,8\), rooted at 0. The following
+matchings specify its labels, with \(uv\) denoting one edge.
+\begin{center}
+\begin{tabular}{@{}cl@{\qquad}cl@{\qquad}cl@{}}
+\toprule
+Label & Edges & Label & Edges & Label & Edges\\
+\midrule
+0 & \(16,23,45,78\) & 2 & \(01,25,37,46\) & 4 & \(08,17,26,34\)\\
+1 & \(06,18,27,35\) & 3 & \(05,14,28,36\) & 5 & \(07,15,24,38\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each pair gives a Hamilton path and the root misses 0. Its 24 edges
+force every acyclic refactoring into three Hamilton paths. For triples
+containing 0 and meeting \(\{2,3\}\), the possible missing root labels
+after an internally acyclic trade are as follows.
+\begin{center}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Triple & \(012\) & \(013\) & \(023\) & \(024\) & \(025\) & \(034\) & \(035\)\\
+\midrule
+Missing labels & \(0,1\) & \(0,1\) & \(0\) & \(0,4\) & \(0\) & \(0\) & \(0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The small table can be reproduced directly from the preceding one.
+For each triple list the four-edge matchings of its twelve edges.
+Take every ordered disjoint pair of such matchings for the first two
+labels and keep it if the remaining four edges form a matching. Reject
+any cycle in the three paired unions and record the missing root label.
+This exhausts the possibilities since every matching on nine vertices
+has at most four edges and the six sizes sum to 24.
+
+Start with a four-cycle alternating in \(A\). At each even vertex
+attach three private blocks by root bridges of labels \(3,4,5\), and
+at each odd vertex use \(2,3,5\). For a bridge of label \(s\), relabel
+the six entries of its block by \((s,\bar s,0,1,t,\bar t)\) in order,
+where the bar means the partner, \(t=5\) for \(s\in B\) and \(t=3\)
+for \(s\in C\). The graph has \(4+12\cdot9=112\) vertices and one
+paired cycle. An improving triple must meet \(A\). The root table
+prevents a bridge from taking an \(A\)-label. A bridge can change to
+the other noncentral pair only by taking \(t\) in the triple
+\(\{s,0,t\}\). At an even vertex, if a \(C\)-bridge moves to 3, the
+old 3-bridge and that bridge must still occupy 3 and \(s\), since
+neither can take 0. Thus both \(C\)-labels stay occupied there. At an
+odd vertex the same argument keeps both \(B\)-labels occupied. Every
+cycle edge must remain in \(A\). All \(\binom63=20\) triples therefore
+fail to lower the defect of this coloring.
+
+There are 48 high vertices in 24 adjacent pairs and 64 low vertices.
+To realize the example in a minimum peel, attach to each high pair
+\(u,v\) a private \(K_8-a_0a_7\) by edges \(ua_0,va_7\), using the
+path \(u,a_0,\ldots,a_7,v\) in the peel. To each low vertex attach
+two private lobes by a bridge to vertex 0 of each. Each lobe is \(K_9\)
+minus \(02,04,13,57,68\), and contains the path \(0,1,\ldots,8\).
+Join the two lobe paths through their common low vertex in the peel.
+This gives a connected 7-regular graph of order \(112+24\cdot8+
+64\cdot18=1456\) and a spanning peel of 88 paths. Removing the 64 low
+vertices leaves \(24+128=152\) components. Deleting one vertex from
+a path forest increases its component count by at most one, so every
+spanning peel has at least \(152-64=88\) components. The specified
+112-vertex colored graph is an entire residual component.
+
+\paragraph{A bridgeless obstruction to moving two whole pairs.}
+On vertices \(0,\ldots,21\), let the following lists specify the
+nontrivial paired components. Alternate the pair's two labels on each
+list, starting with the smaller one. Let
+\[
+\begin{aligned}
+ U&=(10,9,12,8,11,6,13,7,18,17,20,16,19,14,21,15),\\
+ V&=(6,12,7,10,8,13,9,11,14,20,15,18,16,21,17,19).
+\end{aligned}
+\]
+In \(A\) take the cycle \((0,1,2,3,4,5,0)\) and the path \(U\).
+In \(B\) take the paths
+\[
+\begin{gathered}
+ (1,4,2,0,3,5),\quad(6,10,17),\quad(16,15,11),\quad(20,13),\\
+ (8,14),\quad(9,7),\quad(21,12),\quad(18,19).
+\end{gathered}
+\]
+In \(C\) concatenate \((4,0)\), \(V\), and \((2,5,1,3)\), including
+the joining edges. This simple graph has 56 edges. Its first six
+vertices span a clique, with cut edges \(0\,6\) and \(2\,19\).
+Only 0 and 2 have degree six. The clique is bridgeless, the other sixteen
+vertices support two edge-disjoint spanning paths \(U,V\), and two
+edges join the sides. Thus the entire graph is bridgeless.
+
+Fixing \(A\) preserves its cycle. Fixing \(C\) leaves eleven edges of
+\(A\cup B\) in \(K_6\), exceeding the capacity of two forests. If \(B\)
+is fixed, \(A\cup C\) has ten edges in the clique and thirty on the
+other sixteen vertices. Two acyclic paired colors would each induce
+a Hamilton path on each side. On the sixteen vertices the sets
+\(\{6,\ldots,13\}\), \(\{14,\ldots,21\}\) have just two edges between
+them, so each path crosses once. This graph is also bipartite with
+one part \(\{6,7,8,9,14,15,16,17\}\). The four degree-three
+vertices \(6,10,15,19\) must be endpoints exactly once. The crossing
+requirement and bipartite parity together force the pairs
+\(\{6,19\},\{10,15\}\). Both clique cut edges must extend the path
+between 6 and 19 in its color. Inside the clique its path must run
+between 0 and 2, closing a cycle. This excludes all three quartets
+consisting of two complete pairs. The proof depends only on the paired
+edge sets, so it covers all \(2^{11}/2^3=256\) component-reversal
+choices modulo global swaps within pairs.
+
+The examples concern the stated trades on fixed colorings. The
+unrestricted \(\Delta=7\) conjecture and the conjecture for every
+fixed positive density \(\Delta\ge\varepsilon n\) remain open.
+
+\section{Finite verification}\label{sec:finite}
+
+The accompanying program \nolinkurl{probe_r4_track2.py} checks finite
+instances of the constructions. The asymptotic theorems, expansion
+estimates and matching bounds are proved analytically above.
+
+\paragraph{Completion and exact paths.}
+The 12 standard regular completions all use \(t=1\), with largest host
+order 414. They check simplicity, both induced copies, every degree and
+the \(2t\) bound on neighbors outside each clique. The loops over
+possible clique-shore sizes check arithmetic inequalities, including
+\(\min(a,b)\le(d+1)/2\) for positive \(a,b\) with \(a+b\le d+1\).
+They do not compute the bipartite-subgraph parameter. Nine further
+completions test
+\((d,t,n)=(9,4,11),(11,5,13),(17,2,19)\), each on a star with an
+isolate, an edgeless graph, and \(K_{d+1}\) with an isolate. Their host
+orders are 52, 62 and 218, respectively. Four smaller irregular input
+graphs have direct certificates for the required number of forests.
+For each shore gap \(0,2,5\), five paths are restored with exactly the
+specified supports and ends. The paths use 236 distinct edges in each
+case. The two positive gaps exercise required and omitted vertices of the
+larger shore.
+
+\paragraph{Slot counts and late colors.}
+For \(p=12\) there are 760 accepted loop iterations and 570 distinct
+sorted vectors because the intervals of candidate entries overlap.
+Magnitude four cannot occur in this enumeration, since range at most
+four would force all entries to have the same weak sign and
+\(|\sum_iD_i|\ge4\). The filter requires \(|\sum_iD_i|<p/4=3\).
+The loop checks the initial slot costs. Four cyclic dummy constructions
+test \(q=0,1,4,-3\), with \(12,6,24,18\) blanks, respectively.
+A separate supplied end-to-end certificate has 48 vertices, degree 11,
+and 44 edges between the larger shores of two bipartite pieces.
+Their assigned shore differences are four, and an exception also has
+a neighbor in the ordinary piece. The program verifies that all 264
+edges form a partition into six linear forests. This certifies the
+final partition. One supplied early color has two exterior incidences
+at core vertex 0, so the example does not certify the intermediate
+core-proper coloring used in Section~\ref{sec:exact}.
+
+\paragraph{Walks and chains.}
+Exact rational arithmetic checks the occurrence mass and surviving
+weight of each edge, and bounds on slots and codegrees, on a 17-edge bipartite graph
+with \(l=3\) and an 18-edge ordinary graph with \(l=2\). Compatible
+greedy selections cover 12 and 16 real edges, respectively. These are
+finite checks of the matching-to-forest construction. At \(k=5,11,21\)
+in both host types the program verifies two Hamilton decompositions of
+the same complete augmentation, one realizing every marked chain and the
+other splitting the first.
+
+\subsection*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, formulated the problems, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{aeh1}
+J. Akiyama, G. Exoo and F. Harary,
+\href{https://dml.cz/handle/10338.dmlcz/136252}{Covering and packing in graphs. III: Cyclic and acyclic invariants},
+\emph{Math. Slovaca} \textbf{30} (1980), no.~4, 405--417.
+
+\bibitem{aeh2}
+J. Akiyama, G. Exoo and F. Harary,
+\href{https://doi.org/10.1002/net.3230110108}{Covering and packing in graphs IV: Linear arboricity},
+\emph{Networks} \textbf{11} (1981), no.~1, 69--72.
+
+\bibitem{alon}
+N. Alon, \href{https://doi.org/10.1007/BF02783300}{The linear arboricity of graphs},
+\emph{Israel J. Math.} \textbf{62} (1988), no.~3, 311--325.
+
+\bibitem{cdghmm}
+M. Christoph, N. Dragani\'c, A. Gir\~ao, E. Hurley, L. Michel and
+A. M\"uyesser,
+\href{https://arxiv.org/abs/2507.20500}{New bounds for linear arboricity and related problems},
+arXiv:2507.20500 (2025).
+
+\bibitem{egj}
+S. Ehard, S. Glock and F. Joos,
+\href{https://doi.org/10.1017/S0963548320000280}{Pseudorandom hypergraph matchings},
+\emph{Combin. Probab. Comput.} \textbf{29} (2020), no.~6, 868--885.
+
+\bibitem{ep}
+H. Enomoto and B. P\'eroche,
+\href{https://doi.org/10.1002/jgt.3190080211}{The linear arboricity of some regular graphs},
+\emph{J. Graph Theory} \textbf{8} (1984), no.~2, 309--324.
+
+\bibitem{ffj}
+A. Ferber, J. Fox and V. Jain,
+\href{https://doi.org/10.1016/j.jctb.2019.08.009}{Towards the linear arboricity conjecture},
+\emph{J. Combin. Theory Ser. B} \textbf{142} (2020), 56--79.
+
+\bibitem{fournier}
+J.-C. Fournier, Colorations des ar\^etes d'un graphe,
+\emph{Cahiers Centre \'Etudes Rech. Op\'er.} \textbf{15} (1973), 311--314.
+
+\bibitem{gs}
+Y. Gao and S. Shan,
+\href{https://arxiv.org/abs/2405.18494v2}{Linear arboricity of robust expanders},
+arXiv:2405.18494v2 (2026).
+
+\bibitem{ggklo}
+A. Gir\~ao, B. Granet, D. K\"uhn, A. Lo and D. Osthus,
+\href{https://doi.org/10.1112/plms.12480}{Path decompositions of tournaments},
+\emph{Proc. Lond. Math. Soc.} (3) \textbf{126} (2023), no.~2, 429--517.
+
+\bibitem{gko}
+S. Glock, D. K\"uhn and D. Osthus,
+\href{https://doi.org/10.1016/j.jctb.2016.01.004}{Optimal path and cycle decompositions of dense quasirandom graphs},
+\emph{J. Combin. Theory Ser. B} \textbf{118} (2016), 88--108.
+
+\bibitem{granet}
+B. Granet,
+\href{https://arxiv.org/abs/2209.02988}{Hamilton decompositions of regular bipartite tournaments},
+arXiv:2209.02988 (2022).
+
+\bibitem{ko}
+D. K\"uhn and D. Osthus,
+\href{https://doi.org/10.1016/j.jctb.2013.10.006}{Hamilton decompositions of regular expanders: Applications},
+\emph{J. Combin. Theory Ser. B} \textbf{104} (2014), 1--27.
+
+\bibitem{lp}
+R. Lang and L. Postle,
+\href{https://doi.org/10.1007/s00493-023-00024-9}{An improved bound for the linear arboricity conjecture},
+\emph{Combinatorica} \textbf{43} (2023), no.~3, 547--569.
+
+\bibitem{vizing}
+V. G. Vizing, On an estimate of the chromatic class of a \(p\)-graph,
+\emph{Diskret. Analiz} \textbf{3} (1964), 25--30.
+\end{thebibliography}
+\endgroup
+\end{document}
